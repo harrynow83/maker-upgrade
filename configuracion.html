@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set up Obico for Klipper | Obico</title>
+    
+    <!-- CSS Externo -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon opcional -->
+    <!-- <link rel="icon" href="favicon.ico" type="image/x-icon"> -->
+</head>
+<body>
+    <!-- Header fijo con navegación principal -->
+    <header class="header">
+        <a href="index.html" class="logo">Maker Upgrade</a>
+        <div class="header-controls">
+            <!-- Botón de búsqueda -->
+            <button class="search-btn" aria-label="Search">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+            </button>
+            
+            <!-- Toggle modo oscuro/claro -->
+            <button class="theme-toggle" aria-label="Toggle theme">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
+            
+            <!-- Menú hamburguesa para móviles -->
+            <button class="menu-toggle" aria-label="Toggle menu">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Sidebar de navegación lateral -->
+    <aside class="sidebar">
+        <nav>
+            <ul class="sidebar-nav">
+                <!-- Sección: Guías de Usuario -->
+                <li><div class="nav-section">Guías de Usuario</div></li>
+                <li><a href="notificaciones.html" class="nav-item active">Notificaciones</a></li>
+                <li><a href="configuracion.html" class="nav-item">Configuración de Klipper</a></li>
+                <li><a href="configuracion.html" class="nav-item">Configuración de OctoPrint</a></li>
+                <li><a href="#" class="nav-item">Configuración móvil</a></li>
+                <li><a href="#" class="nav-item">Primera capa AI</a></li>
+                
+                <!-- Sección: Configuración -->
+                <li><div class="nav-section">Configuración</div></li>
+                <li><a href="#" class="nav-item">Configuraciones del servidor</a></li>
+                <li><a href="#" class="nav-item">Moonraker-obico</a></li>
+                <li><a href="#" class="nav-item">Notificaciones</a></li>
+                
+                <!-- Sección: Guías del Servidor -->
+                <li><div class="nav-section">Guías del Servidor</div></li>
+                <li><a href="#" class="nav-item">Instalación</a></li>
+                <li><a href="#" class="nav-item">Configuración</a></li>
+                <li><a href="#" class="nav-item">Actualizaciones</a></li>
+                
+                <!-- Sección: Tutoriales -->
+                <li><div class="nav-section">Tutoriales</div></li>
+                <li><a href="#" class="nav-item">Plugins personalizados</a></li>
+                <li><a href="#" class="nav-item">Integración API</a></li>
+                <li><a href="#" class="nav-item">Solución de problemas</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Contenedor principal del contenido -->
+    <div class="main-container">
+        <main class="content">
+            <!-- Título principal de la página -->
+            <h1>Configuracion de Klipper</h1>
+            
+            <!-- Contenido del artículo -->
+            <p>Esta guía es para usuarios que usan Klipper con Moonraker y Mainsail o Fluidd. Si estás usando OctoPrint con Klipper, sigue la guía de Obico para OctoPrint en su lugar.</p>
+            
+            <p>Esta guía es para usuarios que instalaron Klipper por sí mismos. Si tienes una impresora que vino con Klipper preinstalado, sigue la guía para tu impresora 3D específica.</p>
+
+            <!-- Sección: Prerrequisitos -->
+            <h2 id="prerrequisitos">Prerrequisitos</h2>
+            
+            <p>Antes de comenzar con esta guía, asegúrate de que tu configuración de Klipper esté funcionando correctamente:</p>
+            
+            <ul>
+                <li>Klipper está instalado y funcionando</li>
+                <li>Moonraker está instalado y configurado</li>
+                <li>Mainsail o Fluidd están accesibles a través del navegador web</li>
+                <li>Tu impresora puede imprimir exitosamente a través de la interfaz web</li>
+            </ul>
+
+            <!-- Sección: Instalación -->
+            <h2 id="instalacion">Paso 1: Instalar Obico para Klipper</h2>
+            
+            <p>SSH a tu Raspberry Pi o el ordenador donde está instalado Klipper, y ejecuta:</p>
+            
+            <pre><code>cd ~
+git clone https://github.com/TheSpaghettiDetective/moonraker-obico.git
+cd moonraker-obico
+./install.sh</code></pre>
+
+            <p>El script de instalación hará lo siguiente:</p>
+            <ul>
+                <li>Instalar las dependencias de Python requeridas</li>
+                <li>Crear el archivo de configuración</li>
+                <li>Configurar el servicio systemd</li>
+            </ul>
+
+            <!-- Sección: Configuración -->
+            <h2 id="configuracion">Paso 2: Configurar la conexión</h2>
+            
+            <p>Después de la instalación exitosa, necesitarás vincular tu impresora con tu cuenta de Obico:</p>
+            
+            <pre><code>cd ~/moonraker-obico
+./install.sh</code></pre>
+
+            <!-- Navegación entre capítulos -->
+            <div class="chapter-nav">
+                <a href="#" class="nav-btn disabled">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    Capítulo Anterior
+                </a>
+                <a href="#" class="nav-btn">
+                    Siguiente Capítulo
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <!-- Botón flotante para volver arriba -->
+    <button class="scroll-to-top" aria-label="Scroll to top">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+    </button>
+
+    <!-- JavaScript externo -->
+    <script src="script.js"></script>
+</body>
+</html>

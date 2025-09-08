@@ -1,0 +1,435 @@
+/*
+====================================
+OBICO DOCS - STYLESHEET
+====================================
+Tecnologías usadas: CSS3 Vanilla
+Características: Variables CSS, Flexbox, Grid, Media Queries
+Mobile-first responsive design
+====================================
+*/
+
+/* ===== VARIABLES CSS ===== */
+:root {
+    /* Colores principales */
+    --primary-color: #2563eb;
+    --secondary-color: #64748b;
+    
+    /* Colores de fondo */
+    --bg-light: #ffffff;
+    --bg-dark: #0f172a;
+    
+    /* Colores de texto */
+    --text-light: #1e293b;
+    --text-dark: #e2e8f0;
+    
+    /* Colores de borde */
+    --border-light: #e2e8f0;
+    --border-dark: #334155;
+    
+    /* Colores de sidebar */
+    --sidebar-bg-light: #f8fafc;
+    --sidebar-bg-dark: #1e293b;
+    
+    /* Medidas importantes */
+    --header-height: 60px;
+    --sidebar-width: 280px;
+}
+
+/* ===== RESET Y BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    transition: all 0.3s ease;
+}
+
+/* Clase para modo oscuro */
+body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+/* ===== HEADER (BARRA SUPERIOR) ===== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height);
+    background-color: var(--bg-light);
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1rem;
+    z-index: 1000;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.dark-mode .header {
+    background-color: var(--bg-dark);
+    border-bottom-color: var(--border-dark);
+}
+
+/* Header oculto al hacer scroll */
+.header.hidden {
+    transform: translateY(-100%);
+}
+
+/* Logo del header */
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+/* Controles del header (botones) */
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Botones del header (búsqueda, tema, menú) */
+.search-btn, 
+.theme-toggle, 
+.menu-toggle {
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    color: var(--text-light);
+    transition: background-color 0.2s;
+}
+
+.dark-mode .search-btn,
+.dark-mode .theme-toggle,
+.dark-mode .menu-toggle {
+    color: var(--text-dark);
+}
+
+/* Efectos hover en botones */
+.search-btn:hover,
+.theme-toggle:hover,
+.menu-toggle:hover {
+    background-color: var(--border-light);
+}
+
+.dark-mode .search-btn:hover,
+.dark-mode .theme-toggle:hover,
+.dark-mode .menu-toggle:hover {
+    background-color: var(--border-dark);
+}
+
+/* Menú hamburguesa oculto en desktop */
+.menu-toggle {
+    display: none;
+}
+
+/* ===== SIDEBAR (BARRA LATERAL) ===== */
+.sidebar {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    width: var(--sidebar-width);
+    height: calc(100vh - var(--header-height));
+    background-color: var(--sidebar-bg-light);
+    border-right: 1px solid var(--border-light);
+    overflow-y: auto;
+    padding: 1.5rem 0;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    z-index: 900;
+}
+
+.dark-mode .sidebar {
+    background-color: var(--sidebar-bg-dark);
+    border-right-color: var(--border-dark);
+}
+
+/* Lista de navegación del sidebar */
+.sidebar-nav {
+    list-style: none;
+}
+
+.sidebar-nav > li {
+    margin-bottom: 0.5rem;
+}
+
+/* Enlaces de navegación */
+.nav-item {
+    display: block;
+    padding: 0.75rem 1.5rem;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: background-color 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.dark-mode .nav-item {
+    color: var(--text-dark);
+}
+
+/* Efecto hover en navegación */
+.nav-item:hover {
+    background-color: var(--border-light);
+}
+
+.dark-mode .nav-item:hover {
+    background-color: var(--border-dark);
+}
+
+/* Item activo en navegación */
+.nav-item.active {
+    background-color: var(--border-light);
+    border-left-color: var(--primary-color);
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.dark-mode .nav-item.active {
+    background-color: var(--border-dark);
+}
+
+/* Secciones del menú de navegación */
+.nav-section {
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--secondary-color);
+    padding: 0.75rem 1.5rem 0.5rem;
+}
+
+/* ===== CONTENIDO PRINCIPAL ===== */
+.main-container {
+    margin-left: var(--sidebar-width);
+    padding-top: var(--header-height);
+    min-height: 100vh;
+}
+
+.content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Títulos del contenido */
+.content h1 {
+    font-size: 2.25rem;
+    margin-bottom: 1rem;
+    color: var(--text-light);
+}
+
+.dark-mode .content h1 {
+    color: var(--text-dark);
+}
+
+.content h2 {
+    font-size: 1.875rem;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: var(--text-light);
+}
+
+.dark-mode .content h2 {
+    color: var(--text-dark);
+}
+
+/* Párrafos del contenido */
+.content p {
+    margin-bottom: 1rem;
+    color: var(--secondary-color);
+}
+
+/* Listas del contenido */
+.content ul {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+}
+
+.content li {
+    margin-bottom: 0.5rem;
+    color: var(--secondary-color);
+}
+
+/* Código inline */
+.content code {
+    background-color: var(--border-light);
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+    font-family: 'Monaco', 'Cascadia Code', monospace;
+    font-size: 0.875rem;
+}
+
+.dark-mode .content code {
+    background-color: var(--border-dark);
+}
+
+/* Bloques de código */
+.content pre {
+    background-color: var(--border-light);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+}
+
+.dark-mode .content pre {
+    background-color: var(--border-dark);
+}
+
+/* ===== NAVEGACIÓN DE CAPÍTULOS ===== */
+.chapter-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-light);
+}
+
+.dark-mode .chapter-nav {
+    border-top-color: var(--border-dark);
+}
+
+/* Botones de navegación */
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
+    font-weight: 500;
+}
+
+.nav-btn:hover {
+    background-color: #1d4ed8;
+}
+
+/* Botón deshabilitado */
+.nav-btn.disabled {
+    background-color: var(--secondary-color);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* ===== BOTÓN SCROLL TO TOP ===== */
+.scroll-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 3rem;
+    height: 3rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+/* Botón visible cuando se hace scroll */
+.scroll-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.scroll-to-top:hover {
+    background-color: #1d4ed8;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tablets y pantallas medianas (768px y menos) */
+@media (max-width: 768px) {
+    /* Mostrar menú hamburguesa */
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Sidebar oculto por defecto en móviles */
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    /* Sidebar abierto en móviles */
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    /* Contenido principal sin margen izquierdo */
+    .main-container {
+        margin-left: 0;
+    }
+
+    /* Menos padding en contenido */
+    .content {
+        padding: 1rem;
+    }
+
+    /* Controles más compactos */
+    .header-controls {
+        gap: 0.25rem;
+    }
+
+    /* Navegación de capítulos en columna */
+    .chapter-nav {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    /* Botones de navegación a ancho completo */
+    .nav-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Móviles pequeños (480px y menos) */
+@media (max-width: 480px) {
+    /* Títulos más pequeños */
+    .content h1 {
+        font-size: 1.875rem;
+    }
+
+    .content h2 {
+        font-size: 1.5rem;
+    }
+
+    /* Botón scroll to top más pequeño */
+    .scroll-to-top {
+        bottom: 1rem;
+        right: 1rem;
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    /* Header más compacto */
+    .header {
+        padding: 0 0.75rem;
+    }
+
+    /* Logo más pequeño */
+    .logo {
+        font-size: 1.25rem;
+    }
+}
